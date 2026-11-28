@@ -27,9 +27,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
@@ -50,12 +49,8 @@ public class MekanismThaumaturgeClient {
         event.registerBlockEntityRenderer(MTBlockEntities.ULTIMATE_ESSENTIA_PIPE.get(), EssentiaPipeRender::new);
     }
 
-    @SubscribeEvent
-    public static void onClientSetup(FMLClientSetupEvent event) {
-        ModList.get()
-                .getModContainerById(MekanismThaumaturge.MODID)
-                .ifPresent(container ->
-                        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new));
+    public MekanismThaumaturgeClient(ModContainer modContainer) {
+        modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }
 
     @SubscribeEvent
