@@ -99,6 +99,9 @@ dependencies {
     // Thaumaturge
     implementation "curse.maven:thaumaturge-1628024:${thaumaturge_id}"
 
+    // Thaumaturge Meme
+    implementation "curse.maven:thaumaturge-meme-1836882:${thaumaturge_meme_id}"
+
     // Mekanism
     implementation "curse.maven:mekanism-version-locked-1713956:${mekanism_id}"
     implementation "curse.maven:mekanism-additions-version-locked-1713986:${mekanism_additions_id}"
@@ -124,19 +127,20 @@ dependencies {
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     var replaceProperties = [
-            minecraft_version      : minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
-            mod_id                 : mod_id,
-            mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : mod_version,
-            mod_authors            : mod_authors,
-            mod_description        : mod_description,
-            lazycat_version        : lazycat_version,
-            thaumaturge_version    : thaumaturge_version,
-            mekanism_version       : mekanism_version,
-            jade_version           : jade_version
+            minecraft_version       : minecraft_version,
+            minecraft_version_range : minecraft_version_range,
+            neo_version             : neo_version,
+            mod_id                  : mod_id,
+            mod_name                : mod_name,
+            mod_license             : mod_license,
+            mod_version             : mod_version,
+            mod_authors             : mod_authors,
+            mod_description         : mod_description,
+            lazycat_version         : lazycat_version,
+            thaumaturge_version     : thaumaturge_version,
+            thaumaturge_meme_version: thaumaturge_meme_version,
+            mekanism_version        : mekanism_version,
+            jade_version            : jade_version
     ]
     inputs.properties replaceProperties
     expand replaceProperties
