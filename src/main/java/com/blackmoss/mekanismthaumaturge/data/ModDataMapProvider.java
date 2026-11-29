@@ -25,7 +25,7 @@ public final class ModDataMapProvider extends LazyCatDataMapProvider {
     protected void buildDataMaps() {
         new BaseAspectBuilder(context,
                 MekanismItems.ENERGY_TABLET.asItem())
-                .aspect(MTAspects.ELECTRICA)
+                .aspect(MTAspects.ELECTRICA, 5)
                 .save();
 
         new FluidAspectDataMapBuilder(context, Fluids.WATER)

@@ -15,7 +15,7 @@ public final class MTCreativeModeTabs {
     static {
         MEKANISM_THAUMATURGE = CREATIVE_MODE_TABS.register(MekanismThaumaturge.MODID,
                 () -> CreativeModeTab.builder()
-                        .title(Component.translatable("itemGroup.mekanismthaumaturge.mekanismthaumaturge"))
+                        .title(Component.translatable("item_group.mekanismthaumaturge.mekanismthaumaturge"))
                         .icon(() -> MTBlocks.BASIC_ESSENTIA_PIPE.asItem().getDefaultInstance())
                         .displayItems((_, output) -> {
                             output.accept(MTItems.THAUMSTEEL.get());
